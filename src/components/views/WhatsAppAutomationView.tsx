@@ -27,7 +27,7 @@ const logApi = [
     endpoint: '/api/ia/parse-nlp',
     status: 200,
     ms: 891,
-    detalle: 'Extracción: tipo=Caja Seca 53, ciudad=MTY, proveedor=Transportes Treviño',
+    detalle: 'Extracción: tipo=Caja Seca 53 FT, ciudad=MTY, proveedor=Transportes Treviño',
   },
   {
     hora: '11:48:03',
@@ -51,7 +51,7 @@ const logApi = [
     endpoint: '/api/ia/parse-nlp',
     status: 200,
     ms: 1024,
-    detalle: 'Extracción: tipo=Plataforma, ciudad=GDL, proveedor=Logística del Centro',
+    detalle: 'Extracción: tipo=Plataforma 48 FT, ciudad=GDL, proveedor=Logística del Centro',
   },
   {
     hora: '11:47:16',
@@ -133,7 +133,7 @@ export default function WhatsAppAutomationView() {
           </p>
           <div className="mt-4 space-y-2.5">
             {[
-              { campo: 'Tipo de Unidad', ej: "'caja de 53' → Caja Seca 53" },
+              { campo: 'Tipo de Unidad', ej: "'caja de 53' → Caja Seca 53 FT" },
               { campo: 'Ubicación', ej: "'en MTY' → Monterrey, NL" },
               { campo: 'Disponibilidad', ej: "'tengo libre' → Disponible" },
               { campo: 'Proveedor', ej: "'Transportes Treviño'" },

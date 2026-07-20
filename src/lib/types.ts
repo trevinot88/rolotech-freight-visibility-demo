@@ -1,6 +1,15 @@
 // ─── Tipos del demo de visibilidad de flota ──────────────────────────────────
 
-export type TipoUnidad = 'Caja Seca 53' | 'Plataforma';
+// Catálogo completo de tipos de unidad del cliente (8 tipos)
+export type TipoUnidad =
+  | '1.5 Tons'
+  | '3.5 Caja Seca'
+  | '3.5 Plataforma'
+  | 'Rabón Caja Seca'
+  | 'Tortón'
+  | 'Plataforma 48 FT'
+  | 'Plataforma 53 FT'
+  | 'Caja Seca 53 FT';
 
 export type EstatusUnidad = 'Disponible';
 
