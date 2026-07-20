@@ -37,3 +37,12 @@ export interface Filtros {
   tipoUnidad: string; // '' = todos
   tipoPropiedad: string; // '' = todos
 }
+
+// ─── Navegación del sidebar ───────────────────────────────────────────────────
+
+export type TabId =
+  | 'dashboard'
+  | 'mapa'
+  | 'automatizacion_whatsapp'
+  | 'automatizacion_docs'
+  | 'configuracion';
