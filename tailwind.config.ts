@@ -9,7 +9,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Marca RoloTech: azul oscuro tecnológico
+        // Marca AMG: azul oscuro tecnológico
         brand: {
           50: '#eff6ff',
           100: '#dbeafe',

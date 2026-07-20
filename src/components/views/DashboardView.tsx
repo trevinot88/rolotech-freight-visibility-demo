@@ -67,7 +67,7 @@ const fletesCompletados = [
   {
     folio: 'CP-2026-0840',
     ruta: 'GDL → QRO',
-    proveedor: 'RoloTech Flota Propia',
+    proveedor: 'AMG Flota Propia',
     monto: '$19,800',
     hora: '10:15',
   },
@@ -81,7 +81,7 @@ const fletesCompletados = [
   {
     folio: 'CP-2026-0838',
     ruta: 'PUE → VER',
-    proveedor: 'RoloTech Flota Propia',
+    proveedor: 'AMG Flota Propia',
     monto: '$12,650',
     hora: '08:20',
   },

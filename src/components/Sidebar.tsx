@@ -57,7 +57,7 @@ export default function Sidebar() {
           </div>
           <div>
             <h1 className="text-[15px] font-semibold tracking-tight leading-none">
-              RoloTech
+              AMG
             </h1>
             <p className="mt-1 text-[11px] font-medium text-brand-300 leading-none">
               Logistics

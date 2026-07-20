@@ -13,7 +13,7 @@ export const unidadesIniciales: Unidad[] = [
     ubicacion: { lat: 19.4326, lng: -99.1332, ciudad_nombre: 'Ciudad de México' },
     estatus: 'Disponible',
     tipo_propiedad: 'Flota Propia',
-    proveedor_nombre: 'RoloTech Logistics',
+    proveedor_nombre: 'AMG Logistics',
     origen: 'inicial',
   },
   {
@@ -22,7 +22,7 @@ export const unidadesIniciales: Unidad[] = [
     ubicacion: { lat: 19.2433, lng: -99.6089, ciudad_nombre: 'Toluca' },
     estatus: 'Disponible',
     tipo_propiedad: 'Flota Propia',
-    proveedor_nombre: 'RoloTech Logistics',
+    proveedor_nombre: 'AMG Logistics',
     origen: 'inicial',
   },
   {
@@ -40,7 +40,7 @@ export const unidadesIniciales: Unidad[] = [
     ubicacion: { lat: 20.5888, lng: -100.3899, ciudad_nombre: 'Querétaro' },
     estatus: 'Disponible',
     tipo_propiedad: 'Flota Propia',
-    proveedor_nombre: 'RoloTech Logistics',
+    proveedor_nombre: 'AMG Logistics',
     origen: 'inicial',
   },
   {
@@ -58,7 +58,7 @@ export const unidadesIniciales: Unidad[] = [
     ubicacion: { lat: 21.1619, lng: -101.6921, ciudad_nombre: 'León' },
     estatus: 'Disponible',
     tipo_propiedad: 'Flota Propia',
-    proveedor_nombre: 'RoloTech Logistics',
+    proveedor_nombre: 'AMG Logistics',
     origen: 'inicial',
   },
   {
@@ -85,7 +85,7 @@ export const unidadesIniciales: Unidad[] = [
     ubicacion: { lat: 32.5149, lng: -117.0382, ciudad_nombre: 'Tijuana' },
     estatus: 'Disponible',
     tipo_propiedad: 'Flota Propia',
-    proveedor_nombre: 'RoloTech Logistics',
+    proveedor_nombre: 'AMG Logistics',
     origen: 'inicial',
   },
   {

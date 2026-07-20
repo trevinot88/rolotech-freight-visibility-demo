@@ -9,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'RoloTech Logistics · Visibilidad Operativa',
+  title: 'AMG Logistics · Visibilidad Operativa',
   description:
     'Visibilidad operativa en tiempo real de flota propia y de terceros, automatizada vía WhatsApp.',
 };

@@ -1,4 +1,4 @@
-# RoloTech Logistics · Visibilidad Operativa en Tiempo Real
+# AMG Logistics · Visibilidad Operativa en Tiempo Real
 
 Demo interactivo (prototipo frontend) de un sistema de **Freight Forwarding** que muestra
 visibilidad operativa de flota propia y de terceros, **100% automatizada vía integraciones

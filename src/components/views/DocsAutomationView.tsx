@@ -22,7 +22,7 @@ const documentosGenerados = [
   },
   {
     folio: 'CP-2026-0840',
-    proveedor: 'RoloTech Flota Propia',
+    proveedor: 'AMG Flota Propia',
     tipo: 'Carta Porte + Factura',
     fecha: '20/07/2026',
     estatus: 'Timbrado',
