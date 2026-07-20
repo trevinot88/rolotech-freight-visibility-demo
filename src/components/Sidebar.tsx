@@ -9,44 +9,54 @@ import {
   Settings,
   CircleDot,
 } from 'lucide-react';
+import { TabId } from '@/lib/types';
 
 interface NavItem {
+  id: TabId;
   label: string;
   sublabel?: string;
   icon: React.ReactNode;
-  active?: boolean;
 }
 
 const navItems: NavItem[] = [
   {
+    id: 'dashboard',
     label: 'Dashboard',
     sublabel: 'Panel principal',
     icon: <Radar size={18} strokeWidth={2} />,
   },
   {
+    id: 'mapa',
     label: 'Mapa de Disponibilidad',
     sublabel: 'Flota en tiempo real',
     icon: <MapPinned size={18} strokeWidth={2} />,
-    active: true,
   },
   {
+    id: 'automatizacion_whatsapp',
     label: 'Automatización',
     sublabel: 'Webhook WhatsApp',
     icon: <Bot size={18} strokeWidth={2} />,
   },
   {
+    id: 'automatizacion_docs',
     label: 'Reportes',
     sublabel: 'Métricas operativas',
     icon: <FileBarChart size={18} strokeWidth={2} />,
   },
   {
+    id: 'configuracion',
     label: 'Configuración',
     sublabel: 'Integraciones',
     icon: <Settings size={18} strokeWidth={2} />,
   },
 ];
 
-export default function Sidebar() {
+interface SidebarProps {
+  activeView: TabId;
+  onNavigate: (view: TabId) => void;
+}
+
+export default function Sidebar({ activeView, onNavigate }: SidebarProps) {
   return (
     <aside className="flex w-64 shrink-0 flex-col border-r border-slate-200 bg-brand-950 text-white">
       {/* ── Branding ───────────────────────────────────────────── */}
@@ -71,33 +81,37 @@ export default function Sidebar() {
         <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-wider text-brand-400">
           Operación
         </p>
-        {navItems.map((item) => (
-          <button
-            key={item.label}
-            type="button"
-            className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors ${
-              item.active
-                ? 'bg-brand-600 text-white shadow-sm'
-                : 'text-brand-200 hover:bg-white/5 hover:text-white'
-            }`}
-          >
-            <span className={item.active ? 'text-white' : 'text-brand-400'}>
-              {item.icon}
-            </span>
-            <div className="flex flex-col">
-              <span className="leading-tight">{item.label}</span>
-              {item.sublabel && (
-                <span
-                  className={`text-[11px] leading-tight ${
-                    item.active ? 'text-brand-100' : 'text-brand-400'
-                  }`}
-                >
-                  {item.sublabel}
-                </span>
-              )}
-            </div>
-          </button>
-        ))}
+        {navItems.map((item) => {
+          const isActive = activeView === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => onNavigate(item.id)}
+              className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors ${
+                isActive
+                  ? 'bg-brand-600 text-white shadow-sm'
+                  : 'text-brand-200 hover:bg-white/5 hover:text-white'
+              }`}
+            >
+              <span className={isActive ? 'text-white' : 'text-brand-400'}>
+                {item.icon}
+              </span>
+              <div className="flex flex-col">
+                <span className="leading-tight">{item.label}</span>
+                {item.sublabel && (
+                  <span
+                    className={`text-[11px] leading-tight ${
+                      isActive ? 'text-brand-100' : 'text-brand-400'
+                    }`}
+                  >
+                    {item.sublabel}
+                  </span>
+                )}
+              </div>
+            </button>
+          );
+        })}
       </nav>
 
       {/* ── Footer / estado en vivo ────────────────────────────── */}
@@ -113,7 +127,7 @@ export default function Sidebar() {
         </div>
         <div className="mt-2 flex items-center gap-1.5">
           <CircleDot size={11} className="text-brand-500" />
-          <p className="text-[10px] text-brand-400">v0.1.0 · Demo</p>
+          <p className="text-[10px] text-brand-400">v0.2.0 · Demo</p>
         </div>
       </div>
     </aside>
