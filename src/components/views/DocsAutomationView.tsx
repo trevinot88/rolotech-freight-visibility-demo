@@ -64,10 +64,10 @@ export default function DocsAutomationView() {
       {/* ─── Título ─────────────────────────────────────────────── */}
       <div>
         <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">
-          Automatización Documental
+          Carta Porte y Timbrado
         </h2>
         <p className="mt-1 text-sm text-slate-500">
-          Generación de Carta Porte con complemento y timbrado automático
+          Generación de Carta Porte con complemento y timbrado automático vía PAC SAT
         </p>
       </div>
 

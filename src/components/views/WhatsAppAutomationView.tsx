@@ -3,65 +3,15 @@
 import { useState } from 'react';
 import {
   Bot,
-  Terminal,
   Brain,
   Zap,
   CheckCircle2,
   ArrowRight,
   Cpu,
+  MessageCircle,
+  Smartphone,
+  Sparkles,
 } from 'lucide-react';
-
-// Log técnico simulado de peticiones API
-const logApi = [
-  {
-    hora: '11:48:02',
-    metodo: 'POST',
-    endpoint: '/api/webhooks/whatsapp',
-    status: 200,
-    ms: 142,
-    detalle: 'Mensaje recibido de +52 81 1234 5678',
-  },
-  {
-    hora: '11:48:02',
-    metodo: 'POST',
-    endpoint: '/api/ia/parse-nlp',
-    status: 200,
-    ms: 891,
-    detalle: 'Extracción: tipo=Caja Seca 53 FT, ciudad=MTY, proveedor=Transportes Treviño',
-  },
-  {
-    hora: '11:48:03',
-    metodo: 'POST',
-    endpoint: '/api/unidades',
-    status: 201,
-    ms: 64,
-    detalle: 'Unidad creada · ID: MTY-CS53-044',
-  },
-  {
-    hora: '11:47:15',
-    metodo: 'POST',
-    endpoint: '/api/webhooks/whatsapp',
-    status: 200,
-    ms: 118,
-    detalle: 'Mensaje recibido de +52 55 9876 5432',
-  },
-  {
-    hora: '11:47:16',
-    metodo: 'POST',
-    endpoint: '/api/ia/parse-nlp',
-    status: 200,
-    ms: 1024,
-    detalle: 'Extracción: tipo=Plataforma 48 FT, ciudad=GDL, proveedor=Logística del Centro',
-  },
-  {
-    hora: '11:47:16',
-    metodo: 'POST',
-    endpoint: '/api/unidades',
-    status: 201,
-    ms: 58,
-    detalle: 'Unidad creada · ID: GDL-PLT-031',
-  },
-];
 
 export default function WhatsAppAutomationView() {
   const [modoAutonomo, setModoAutonomo] = useState(true);
@@ -157,13 +107,13 @@ export default function WhatsAppAutomationView() {
           </div>
         </div>
 
-        {/* ─── Log técnico de API ────────────────────────────────── */}
-        <div className="lg:col-span-3 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-sm">
-          <div className="flex items-center justify-between border-b border-slate-800 px-5 py-3">
+        {/* ─── Concepto: Número de WhatsApp del Cerebro ──────────── */}
+        <div className="lg:col-span-3 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3">
             <div className="flex items-center gap-2">
-              <Terminal size={16} className="text-green-400" />
-              <h3 className="text-sm font-semibold text-slate-200">
-                Log de Peticiones API
+              <MessageCircle size={16} className="text-green-600" />
+              <h3 className="text-sm font-semibold text-slate-800">
+                Número Inteligente de WhatsApp
               </h3>
             </div>
             <div className="flex items-center gap-1.5">
@@ -171,35 +121,91 @@ export default function WhatsAppAutomationView() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
               </span>
-              <span className="text-[11px] font-medium text-green-400">
-                En vivo
+              <span className="text-[11px] font-medium text-green-600">
+                Activo
               </span>
             </div>
           </div>
-          <div className="max-h-[460px] space-y-1 overflow-y-auto p-4 font-mono text-xs">
-            {logApi.map((log, i) => (
-              <div
-                key={i}
-                className="flex items-start gap-3 rounded-md px-2 py-1.5 hover:bg-slate-900"
-              >
-                <span className="shrink-0 text-slate-500">{log.hora}</span>
-                <span
-                  className={`shrink-0 font-bold ${
-                    log.metodo === 'POST' ? 'text-amber-400' : 'text-blue-400'
-                  }`}
-                >
-                  {log.metodo}
-                </span>
-                <span className="shrink-0 text-slate-300">{log.endpoint}</span>
-                <span className="shrink-0 font-semibold text-green-400">
-                  {log.status}
-                </span>
-                <span className="shrink-0 text-slate-500">{log.ms}ms</span>
-                <span className="min-w-0 flex-1 truncate text-slate-400">
-                  {log.detalle}
-                </span>
+
+          <div className="p-6">
+            {/* Número destacado */}
+            <div className="flex flex-col items-start gap-4 rounded-xl bg-gradient-to-br from-green-50 to-emerald-50 p-5 ring-1 ring-green-200 sm:flex-row sm:items-center">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-green-500 text-white shadow-md shadow-green-500/30">
+                <Smartphone size={26} />
               </div>
-            ))}
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-green-700">
+                  Línea dedicada del cerebro IA
+                </p>
+                <p className="mt-1 font-mono text-2xl font-bold text-slate-900">
+                  +52 81 0000 0000
+                </p>
+                <p className="mt-1 text-xs text-slate-600">
+                  Comparte este número con tus proveedores para reportar disponibilidad
+                </p>
+              </div>
+              <button
+                type="button"
+                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-green-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-green-700"
+              >
+                <MessageCircle size={15} />
+                Copiar enlace
+              </button>
+            </div>
+
+            {/* Explicación del concepto */}
+            <div className="mt-5 space-y-3">
+              <div className="flex items-start gap-3">
+                <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-50 ring-1 ring-brand-200">
+                  <Sparkles size={14} className="text-brand-600" />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-slate-800">
+                    ¿Cómo funciona?
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                    Hoy la mayoría de los transportistas comparten su disponibilidad
+                    por WhatsApp en texto libre. En lugar de pedirles que cambien su
+                    forma de trabajar, este número recibe esos mismos mensajes y el
+                    <span className="font-semibold text-brand-700"> cerebro de IA </span>
+                    comprende la información como lo haría un humano y alimenta la
+                    plataforma automáticamente.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-green-50 ring-1 ring-green-200">
+                  <CheckCircle2 size={14} className="text-green-600" />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-slate-800">
+                    Sin fricción para el transportista
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                    El proveedor solo agrega el número a su chat y envía su mensaje
+                    habitual. No instala apps, no aprende formularios, no cambia su
+                    rutina. El sistema se adapta a él, no al revés.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-50 ring-1 ring-amber-200">
+                  <Brain size={14} className="text-amber-600" />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-slate-800">
+                    El cerebro entiende cualquier mensaje
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                    Reconoce abreviaciones, errores de ortografía y diferentes formas
+                    de redactar. Cada mensaje se convierte en un registro estructurado
+                    que aparece en el mapa en segundos.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -215,10 +221,9 @@ export default function WhatsAppAutomationView() {
         <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
           {[
             { paso: '1', titulo: 'Mensaje WhatsApp', desc: 'El transportista envía disponibilidad' },
-            { paso: '2', titulo: 'Webhook', desc: 'Se recibe el payload en /api/webhooks' },
-            { paso: '3', titulo: 'IA / NLP', desc: 'Extracción de entidades' },
-            { paso: '4', titulo: 'Registro', desc: 'Nueva unidad en la base de datos' },
-            { paso: '5', titulo: 'Mapa', desc: 'Pin aparece automáticamente' },
+            { paso: '2', titulo: 'Cerebro IA', desc: 'Comprende y extrae la información' },
+            { paso: '3', titulo: 'Registro', desc: 'Nueva unidad en la base de datos' },
+            { paso: '4', titulo: 'Mapa', desc: 'Pin aparece automáticamente' },
           ].map((item, i, arr) => (
             <div key={item.paso} className="flex flex-1 items-center gap-3">
               <div className="flex flex-1 items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">

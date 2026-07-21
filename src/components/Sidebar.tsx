@@ -2,13 +2,13 @@
 
 import {
   Radar,
-  Truck,
   MapPinned,
   Bot,
   FileBarChart,
   Settings,
   CircleDot,
 } from 'lucide-react';
+import Image from 'next/image';
 import { TabId } from '@/lib/types';
 
 interface NavItem {
@@ -21,8 +21,8 @@ interface NavItem {
 const navItems: NavItem[] = [
   {
     id: 'dashboard',
-    label: 'Dashboard',
-    sublabel: 'Panel principal',
+    label: 'Torre de Control',
+    sublabel: 'Métricas estratégicas',
     icon: <Radar size={18} strokeWidth={2} />,
   },
   {
@@ -39,8 +39,8 @@ const navItems: NavItem[] = [
   },
   {
     id: 'automatizacion_docs',
-    label: 'Reportes',
-    sublabel: 'Métricas operativas',
+    label: 'Carta Porte y Timbrado',
+    sublabel: 'Generación y PAC SAT',
     icon: <FileBarChart size={18} strokeWidth={2} />,
   },
   {
@@ -58,12 +58,18 @@ interface SidebarProps {
 
 export default function Sidebar({ activeView, onNavigate }: SidebarProps) {
   return (
-    <aside className="flex w-64 shrink-0 flex-col border-r border-slate-200 bg-brand-950 text-white">
+    <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-brand-950 text-white md:flex">
       {/* ── Branding ───────────────────────────────────────────── */}
       <div className="border-b border-white/10 px-6 py-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 shadow-lg shadow-brand-600/30">
-            <Truck size={20} strokeWidth={2.5} className="text-white" />
+          <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl shadow-lg shadow-brand-600/20">
+            <Image
+              src="/amg-freight-logo.png"
+              alt="AMG Freight Logo"
+              fill
+              className="object-cover"
+              priority
+            />
           </div>
           <div>
             <h1 className="text-[15px] font-semibold tracking-tight leading-none">
